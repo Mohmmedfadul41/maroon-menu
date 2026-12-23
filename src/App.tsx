@@ -16,8 +16,6 @@ const heroImage =
   "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800";
 
 function App() {
-  const [language, setLanguage] = useState<"en" | "ar">("en");
-  const isArabic = language === "ar";
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -77,7 +75,7 @@ function App() {
 );
       } catch (error) {
         console.error("Menu loading error:", error);
-        setMenuError("تعذر تحميل القائمة. حاول تحديث الصفحة.");
+        setMenuError("load_failed");
       } finally {
         setLoading(false);
       }
@@ -123,26 +121,17 @@ function App() {
   };
 
   return (
-    <main className="luxury-menu" lang={language} dir="ltr">
+    <main className="luxury-menu" lang="en" dir="ltr">
       <section className="hero">
         <div className="hero-image" style={{ backgroundImage: `url(${heroImage})` }} />
         <div className="hero-overlay" />
 
         <header className="top-nav">
-          <a className="nav-brand" href="#home">MAROON<span>.</span></a>
-
-          <button
-            className="language-toggle"
-            onClick={() => setLanguage(isArabic ? "en" : "ar")}
-            aria-label={isArabic ? "تغيير اللغة" : "Change language"}
-          >
-            {isArabic ? "EN" : "عربي"}
-          </button>
-
-          <nav className={mobileMenuOpen ? "nav-links open" : "nav-links"}>
-            <a href="#home" onClick={() => setMobileMenuOpen(false)}>{isArabic ? "الرئيسية" : "HOME"}</a>
-            <a href="#menu" onClick={() => setMobileMenuOpen(false)}>{isArabic ? "قائمتنا" : "OUR MENU"}</a>
-            <a href="#story" onClick={() => setMobileMenuOpen(false)}>{isArabic ? "قصتنا" : "OUR STORY"}</a>
+          <a className="nav-brand" href="#home"><img src="/maroon-logo.png" alt="MAROON" /></a>
+<nav className={mobileMenuOpen ? "nav-links open" : "nav-links"}>
+            <a href="#home" onClick={() => setMobileMenuOpen(false)}><>HOME<span className="bilingual-ar" dir="rtl">الرئيسية</span></></a>
+            <a href="#menu" onClick={() => setMobileMenuOpen(false)}><>OUR MENU<span className="bilingual-ar" dir="rtl">قائمتنا</span></></a>
+            <a href="#story" onClick={() => setMobileMenuOpen(false)}><>OUR STORY<span className="bilingual-ar" dir="rtl">قصتنا</span></></a>
           </nav>
 
           <button
@@ -154,74 +143,62 @@ function App() {
           </button>
 
           <button className="nav-cta" onClick={goToMenu}>
-            {isArabic ? "استكشف القائمة" : "EXPLORE MENU"} <ArrowUpRight size={15} />
+            <>EXPLORE MENU<span className="bilingual-ar" dir="rtl">استكشف القائمة</span></> <ArrowUpRight size={15} />
           </button>
         </header>
 
         <div className="hero-content" id="home">
           <div className="hero-eyebrow">
             <span />
-            {isArabic ? "فن المذاق الرفيع" : "THE ART OF GOOD TASTE"}
+            <>THE ART OF GOOD TASTE<span className="bilingual-ar" dir="rtl">فن المذاق الرفيع</span></>
             <span />
           </div>
 
           <h1>
-            {isArabic ? (
-              <>المذاق<br /><em>الاستثنائي.</em></>
-            ) : (
-              <>Taste the<br /><em>Extraordinary.</em></>
-            )}
-          </h1>
+  <>Taste the<br /><em>Extraordinary.</em><span className="bilingual-ar" dir="rtl">المذاق<br /><em>الاستثنائي.</em></span></>
+</h1>
 
           <p className="hero-description">
-            {isArabic ? (
-              <>نكهات جريئة. لحظات جميلة.<br />تجربة لا تُنسى.</>
-            ) : (
-              <>Bold flavors. Beautiful moments.<br />Made to be remembered.</>
-            )}
-          </p>
+  <>Bold flavors. Beautiful moments.<br />Made to be remembered.<span className="bilingual-ar" dir="rtl">نكهات جريئة. لحظات جميلة.<br />تجربة لا تُنسى.</span></>
+</p>
 
           <button className="hero-button" onClick={goToMenu}>
-            {isArabic ? "اكتشف قائمتنا" : "DISCOVER OUR MENU"} <ArrowUpRight size={17} />
+            <>DISCOVER OUR MENU<span className="bilingual-ar" dir="rtl">اكتشف قائمتنا</span></> <ArrowUpRight size={17} />
           </button>
 
           <div className="hero-bottom">
-            <span>{isArabic ? "صُنع بشغف" : "EST. WITH PASSION"}</span>
-            <span>{isArabic ? "الرياض · المملكة العربية السعودية" : "RIYADH · SAUDI ARABIA"}</span>
+            <span><>EST. WITH PASSION<span className="bilingual-ar" dir="rtl">صُنع بشغف</span></></span>
+            <span>RIYADH · SAUDI ARABIA<span className="bilingual-ar" dir="rtl">الرياض · المملكة العربية السعودية</span></span>
           </div>
         </div>
 
         <button className="scroll-indicator" onClick={goToMenu}>
-          <span>{isArabic ? "مرّر للاستكشاف" : "SCROLL TO EXPLORE"}</span>
+          <span><>SCROLL TO EXPLORE<span className="bilingual-ar" dir="rtl">مرّر للاستكشاف</span></></span>
           <ArrowDown size={17} />
         </button>
       </section>
 
       <section className="intro-section" id="story">
-        <div className="intro-label">{isArabic ? "تجربة مختلفة بكل تفاصيلها" : "A DIFFERENT KIND OF EXPERIENCE"}</div>
+        <div className="intro-label"><>A DIFFERENT KIND OF EXPERIENCE<span className="bilingual-ar" dir="rtl">تجربة مختلفة بكل تفاصيلها</span></></div>
         <div className="intro-content">
-          <h2 dir={isArabic ? "rtl" : "ltr"}>
-  {isArabic ? (
-    <>الطعام اللذيذ<br /><em>فكرة رائعة دائماً.</em></>
-  ) : (
-    <>Good food is<br /><em>always a good idea.</em></>
-  )}
+          <h2 dir="ltr">
+  <>Good food is<br /><em>always a good idea.</em><span className="bilingual-ar" dir="rtl">الطعام اللذيذ<br /><em>فكرة رائعة دائماً.</em></span></>
 </h2>
-          <p dir={isArabic ? "rtl" : "ltr"}>
-            {isArabic ? "نؤمن أن كل طبق يحمل حكاية، وكل نكهة تصنع لحظة تستحق أن تعيشها." : "We believe every dish tells a story, and every flavor creates a moment worth remembering."}
+          <p dir="ltr">
+            <>We believe every dish tells a story, and every flavor creates a moment worth remembering.<span className="bilingual-ar" dir="rtl">نؤمن أن كل طبق يحمل حكاية، وكل نكهة تصنع لحظة تستحق أن تعيشها.</span></>
           </p>
         </div>
         <div className="intro-stamp">
           <Star size={19} />
-          <span>{isArabic ? <>صُنع<br />بشغف</> : <>MADE WITH<br />PASSION</>}</span>
+          <span><>MADE WITH<br />PASSION<span className="bilingual-ar" dir="rtl">صُنع<br />بشغف</span></></span>
         </div>
       </section>
 
       <section className="menu-area" id="menu">
         <div className="menu-heading">
-          <div className="section-eyebrow">{isArabic ? "اكتشف قائمتنا" : "EXPLORE OUR SELECTION"}</div>
-          <h2>{isArabic ? "قائمة الطعام" : <>Our <em>Menu</em></>}</h2>
-          <p>{isArabic ? "قائمة مختارة بعناية لتجربة لا تُنسى" : "A carefully curated menu for an unforgettable experience."}</p>
+          <div className="section-eyebrow"><>EXPLORE OUR SELECTION<span className="bilingual-ar" dir="rtl">اكتشف قائمتنا</span></></div>
+          <h2><>Our <em>Menu</em><span className="bilingual-ar" dir="rtl">قائمة الطعام</span></></h2>
+          <p><>A carefully curated menu for an unforgettable experience.<span className="bilingual-ar" dir="rtl">قائمة مختارة بعناية لتجربة لا تُنسى</span></></p>
         </div>
 
         <div className="category-tabs">
@@ -229,13 +206,13 @@ function App() {
             className={activeCategory === "all" ? "selected" : ""}
             onClick={() => setActiveCategory("all")}
           >
-            {isArabic ? "الكل" : "ALL"}
+            <>ALL<span className="bilingual-ar" dir="rtl">الكل</span></>
           </button>
           <button
             className={activeCategory === "drinks" ? "selected" : ""}
             onClick={() => setActiveCategory("drinks")}
           >
-            {isArabic ? "المشروبات" : "DRINKS"}
+            <>DRINKS<span className="bilingual-ar" dir="rtl">المشروبات</span></>
           </button>
           {sections.map((section) => (
             <button
@@ -243,20 +220,20 @@ function App() {
               className={activeCategory === section.id ? "selected" : ""}
               onClick={() => setActiveCategory(section.id)}
             >
-              {isArabic ? section.arabic : section.title}
+              <>{section.title}<span className="bilingual-ar" dir="rtl">{section.arabic}</span></>
             </button>
           ))}
         </div>
 
         {loading && (
           <p className="menu-loading">
-            {isArabic ? "جاري تحميل القائمة..." : "Loading menu..."}
+            <>Loading menu...<span className="bilingual-ar" dir="rtl">جاري تحميل القائمة...</span></>
           </p>
         )}
 
         {menuError && (
           <p className="menu-error">
-            {menuError}
+            <>Unable to load the menu. Please refresh the page.<span className="bilingual-ar" dir="rtl">تعذر تحميل القائمة. حاول تحديث الصفحة.</span></>
           </p>
         )}
 
@@ -266,17 +243,14 @@ function App() {
               <div className="section-number">0{sectionIndex + 1}</div>
               <div className="section-title-group">
                 <span>{section.subtitle}</span>
-                <h3>{isArabic ? section.arabic : section.title}</h3>
-              </div>
-              <div className="section-title-arabic" dir="rtl">
-                {section.arabic}
+                <h3><>{section.title}<span className="bilingual-ar" dir="rtl">{section.arabic}</span></></h3>
               </div>
               <div className="section-line" />
             </div>
 
-            <div className="mobile-product-hint" dir={isArabic ? "rtl" : "ltr"}>
+            <div className="mobile-product-hint" dir="ltr">
               <span>☝️</span>
-              <span>{isArabic ? "اضغط على المنتج لعرض التفاصيل" : "Tap a product to view details"}</span>
+              <span><>Tap a product to view details<span className="bilingual-ar" dir="rtl">اضغط على المنتج لعرض التفاصيل</span></></span>
             </div>
 
             <div className="food-grid">
@@ -289,18 +263,33 @@ function App() {
                 >
                   <div className="food-card-image">
                     <img src={product.image} alt={product.name} loading="lazy" />
-                    {product.tag && <span className="food-tag">{product.tag}</span>}
+                    {product.tag && (
+  <span className="food-tag">
+    {product.tag}
+    <span className="bilingual-ar" dir="rtl">
+      {({
+        "Bestseller": "الأكثر مبيعاً",
+        "Popular": "الأكثر طلباً",
+        "New": "جديد",
+        "Featured": "مميز",
+        "Recommended": "موصى به",
+        "Hot": "الأكثر رواجاً",
+        "Spicy": "حار"
+      } as Record<string, string>)[product.tag] || product.tag}
+    </span>
+  </span>
+)}
                     <span className="food-card-number">0{index + 1}</span>
                     <span className="food-card-arrow"><ArrowUpRight size={20} /></span>
                   </div>
 
                   <div className="food-card-info">
                     <div className="food-card-title">
-                      <h4>{isArabic ? product.arabic : product.name}</h4>
+                      <h4>{product.name}<span className="bilingual-ar" dir="rtl">{product.arabic}</span></h4>
                       
                     </div>
 
-                    <p>{isArabic ? product.arabicDescription : product.description}</p>
+                    <p>{product.description}{product.arabicDescription && <span className="bilingual-ar" dir="rtl">{product.arabicDescription}</span>}</p>
 
                     <div className="food-card-bottom">
                       <span className="food-calories">
@@ -318,8 +307,8 @@ function App() {
         {(activeCategory === "all" || activeCategory === "drinks") && (
           <section className="drinks-area">
             <div className="drinks-heading">
-              <span>{isArabic ? "انتعش بلحظتك" : "REFRESH YOUR MOMENT"}</span>
-              <h3>{isArabic ? "المشروبات" : <>Drinks <em>& More</em></>}</h3>
+              <span>REFRESH YOUR MOMENT<span className="bilingual-ar" dir="rtl">انتعش بلحظتك</span></span>
+              <h3>Drinks <em>& More</em><span className="bilingual-ar" dir="rtl">المشروبات</span></h3>
               
             </div>
             <div className="drinks-grid">
@@ -329,14 +318,14 @@ function App() {
         <div className="drink-card-image">
           <img
             src={drink.image_url}
-            alt={isArabic ? drink.arabic : drink.name}
+            alt={drink.name}
             loading="lazy"
           />
         </div>
       )}
       <div className="drink-card-info">
-        <strong>{isArabic ? drink.arabic : drink.name}</strong>
-        <b>{drink.price} {isArabic ? "ر.س" : "SAR"}</b>
+        <strong>{drink.name}<span className="bilingual-ar" dir="rtl">{drink.arabic}</span></strong>
+        <b>{drink.price} SAR / ر.س</b>
       </div>
     </div>
   ))}
@@ -347,10 +336,10 @@ function App() {
 
       <footer className="luxury-footer">
         <div className="footer-brand">MAROON<span>.</span></div>
-        <p>{isArabic ? "طعام لذيذ. مزاج رائع. لحظات جميلة." : "GOOD FOOD. GOOD MOOD. GOOD MOMENTS."}</p>
-        <span>{isArabic ? "صُنع بشغف، وقُدّم بحب." : "Made with passion, served with love."}</span>
+        <p>GOOD FOOD. GOOD MOOD. GOOD MOMENTS.<span className="bilingual-ar" dir="rtl">طعام لذيذ. مزاج رائع. لحظات جميلة.</span></p>
+        <span>Made with passion, served with love.<span className="bilingual-ar" dir="rtl">صُنع بشغف، وقُدّم بحب.</span></span>
         <div className="footer-bottom">
-          <span>{isArabic ? "الرياض · المملكة العربية السعودية" : "RIYADH · SAUDI ARABIA"}</span>
+          <span>RIYADH · SAUDI ARABIA<span className="bilingual-ar" dir="rtl">الرياض · المملكة العربية السعودية</span></span>
           <span>© MAROON 2026</span>
         </div>
       </footer>
@@ -359,8 +348,8 @@ function App() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          aria-label={isArabic ? "العودة إلى أعلى الصفحة" : "Back to top"}
-          title={isArabic ? "العودة للأعلى" : "Back to top"}
+          aria-label="Back to top / العودة إلى أعلى الصفحة"
+          title="Back to top / العودة للأعلى"
           style={{
             position: "fixed",
             bottom: "28px",
@@ -389,32 +378,32 @@ function App() {
             <button
               className="modal-close"
               onClick={() => setSelectedProduct(null)}
-              aria-label={isArabic ? "إغلاق" : "Close"}
+              aria-label="Close / إغلاق"
             >
               <X />
             </button>
             <img src={selectedProduct.image} alt={selectedProduct.name} />
             <div className="modal-info">
-              <span>{isArabic ? "اختيار مارون المميز" : "MAROON SIGNATURE SELECTION"}</span>
-              <h3>{isArabic ? selectedProduct.arabic : selectedProduct.name}</h3>
+              <span><>MAROON SIGNATURE SELECTION<span className="bilingual-ar" dir="rtl">اختيار مارون المميز</span></></span>
+              <h3> <>{selectedProduct.name}<span className="bilingual-ar" dir="rtl">{selectedProduct.arabic}</span></></h3>
               
               <div className="modal-description">
               
-                <h4>{isArabic ? "عن الطبق" : "ABOUT THE DISH"}</h4>
+                <h4><>ABOUT THE DISH<span className="bilingual-ar" dir="rtl">عن الطبق</span></></h4>
               
-                <p>{isArabic ? selectedProduct.arabicDescription : selectedProduct.description}</p>
+                <p> <>{selectedProduct.description}<span className="bilingual-ar" dir="rtl">{selectedProduct.arabicDescription}</span></></p>
               
               </div>
               
               
               
-              {(isArabic ? selectedProduct.ingredientsAr : selectedProduct.ingredients) && (
+              {(selectedProduct.ingredients || selectedProduct.ingredientsAr) && (
               
                 <div className="modal-detail-section">
               
-                  <h4>{isArabic ? "المكونات" : "INGREDIENTS"}</h4>
+                  <h4><>INGREDIENTS<span className="bilingual-ar" dir="rtl">المكونات</span></></h4>
               
-                  <p>{isArabic ? selectedProduct.ingredientsAr : selectedProduct.ingredients}</p>
+                  <p> <>{selectedProduct.ingredients}<span className="bilingual-ar" dir="rtl">{selectedProduct.ingredientsAr}</span></></p>
               
                 </div>
               
@@ -422,13 +411,13 @@ function App() {
               
               
               
-              {(isArabic ? selectedProduct.allergensAr : selectedProduct.allergens) && (
+              {(selectedProduct.allergens || selectedProduct.allergensAr) && (
               
                 <div className="modal-allergens">
               
-                  <h4>{isArabic ? "مسببات الحساسية" : "ALLERGEN INFORMATION"}</h4>
+                  <h4><>ALLERGEN INFORMATION<span className="bilingual-ar" dir="rtl">مسببات الحساسية</span></></h4>
               
-                  <p>{isArabic ? selectedProduct.allergensAr : selectedProduct.allergens}</p>
+                  <p> <>{selectedProduct.allergens}<span className="bilingual-ar" dir="rtl">{selectedProduct.allergensAr}</span></></p>
               
                 </div>
               
@@ -437,7 +426,7 @@ function App() {
               
               
               <div className="modal-bottom">
-                <strong>{selectedProduct.price} {isArabic ? "ر.س" : "SAR"}</strong>
+                <strong>{selectedProduct.price} SAR / ر.س</strong>
                 <span><Flame size={15} /> {selectedProduct.calories} KCAL</span>
               </div>
             </div>

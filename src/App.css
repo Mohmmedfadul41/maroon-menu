@@ -4957,3 +4957,39 @@ a:focus-visible {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(3px); }
 }
+
+/* MAROON - SIGNATURE LOGO */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.nav-brand img {
+  display: block;
+  width: 190px;
+  height: auto;
+  max-height: 58px;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .nav-brand img {
+    width: 145px;
+    max-height: 44px;
+  }
+}
+
+/* MAROON - PERMANENT BILINGUAL TEXT */
+.bilingual-ar {
+  display: block;
+  direction: rtl;
+  text-align: inherit;
+  margin-top: 6px;
+  font-family: inherit;
+  font-size: 0.78em;
+  font-weight: 400;
+  line-height: 1.7;
+  opacity: 0.88;
+}
