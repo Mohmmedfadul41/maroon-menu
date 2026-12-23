@@ -5009,3 +5009,79 @@ a:focus-visible {
   filter: brightness(0) saturate(100%) invert(20%) sepia(22%) saturate(1100%) hue-rotate(345deg) brightness(88%) contrast(90%);
 }
 
+
+/* MAROON - CLEAR BILINGUAL PRODUCT DETAILS */
+.product-modal-content .modal-info {
+  min-width: 0;
+  padding: 30px;
+  color: #35131b;
+  text-align: left;
+}
+
+.product-modal-content .modal-info h3 {
+  color: #35131b;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.5;
+  margin: 12px 0 24px;
+}
+
+.product-modal-content .modal-info h4 {
+  color: #762d3b;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.product-modal-content .modal-info p {
+  color: #51413d;
+  font-size: 15px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.product-modal-content .modal-info .bilingual-ar {
+  display: block;
+  direction: rtl;
+  text-align: right;
+  margin-top: 7px;
+  font-size: 1em;
+  line-height: 2;
+  color: #51413d;
+  opacity: 1;
+}
+
+.product-modal-content .modal-info h3 .bilingual-ar {
+  color: #762d3b;
+  font-size: .78em;
+}
+
+.product-modal-content .modal-description,
+.product-modal-content .modal-detail-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(197, 164, 109, .4);
+}
+
+.product-modal-content .modal-allergens {
+  margin-top: 18px;
+  padding: 16px;
+  background: rgba(118, 45, 59, .07);
+  border-right: 3px solid #762d3b;
+  border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+  .product-modal-content .modal-info {
+    padding: 22px 20px 26px;
+  }
+
+  .product-modal-content .modal-info p {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .product-modal-content .modal-info h4 {
+    font-size: 16px;
+  }
+}
+
