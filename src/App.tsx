@@ -274,6 +274,11 @@ function App() {
               <div className="section-line" />
             </div>
 
+            <div className="mobile-product-hint" dir={isArabic ? "rtl" : "ltr"}>
+              <span>☝️</span>
+              <span>{isArabic ? "اضغط على المنتج لعرض التفاصيل" : "Tap a product to view details"}</span>
+            </div>
+
             <div className="food-grid">
               {section.products.map((product: any, index: number) => (
                 <article

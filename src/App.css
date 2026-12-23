@@ -4811,3 +4811,149 @@ a:focus-visible {
     padding: 15px 16px;
   }
 }
+/* MAROON - MOBILE CARD ALIGNMENT */
+@media (max-width: 700px) {
+  .food-grid {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+    justify-items: center;
+    gap: 18px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .food-card {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  .food-card-image {
+    height: clamp(155px, 46vw, 205px);
+  }
+
+  .food-card-info {
+    padding: 13px 14px 12px;
+  }
+
+  .food-card-title h4 {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .food-card-info > p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .drinks-grid {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+    justify-items: center;
+    width: 100%;
+    margin-inline: auto;
+    gap: 12px;
+  }
+
+  .drink-card {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    margin-inline: auto;
+  }
+}
+
+/* MAROON - CENTERED SQUARE PRODUCT MODAL */
+@media (max-width: 700px) {
+  .product-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px !important;
+    overflow-y: auto;
+  }
+
+  .product-modal-content {
+    width: min(100%, 420px);
+    max-width: 420px;
+    max-height: 85dvh;
+    height: auto;
+    margin: auto;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .product-modal-content > img {
+    width: 100%;
+    height: clamp(170px, 42vw, 210px);
+    min-height: 170px;
+    max-height: 210px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .modal-info {
+    padding: 18px 20px 20px;
+  }
+
+  .modal-info h3 {
+    font-size: 25px;
+    margin: 8px 0;
+  }
+
+  .modal-info p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .modal-bottom {
+    margin-top: 14px;
+    padding: 12px 15px;
+  }
+
+  .modal-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* MAROON - MOBILE PRODUCT TAP HINT */
+.mobile-product-hint {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mobile-product-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin: 0 auto 18px;
+    padding: 10px 18px;
+    border: 1px solid rgba(197, 164, 109, .55);
+    border-radius: 30px;
+    background: rgba(245, 239, 230, .9);
+    color: #76232b;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(53, 19, 27, .06);
+  }
+
+  .mobile-product-hint span:first-child {
+    font-size: 17px;
+    animation: maroon-tap-hint 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes maroon-tap-hint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
