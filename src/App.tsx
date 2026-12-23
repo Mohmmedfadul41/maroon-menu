@@ -1,19 +1,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowUp,
   ArrowUpRight,
   Flame,
-  Menu as MenuIcon,
   X,
-  Star,
 } from "lucide-react";
 import "./App.css";
 import { getMenuData } from "./lib/menuService";
-
-const heroImage =
-  "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800";
 
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -32,9 +26,7 @@ function App() {
   const [menuError, setMenuError] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
+useEffect(() => {
     async function loadMenu() {
       try {
         const data = await getMenuData();
@@ -113,90 +105,11 @@ function App() {
     activeCategory === "all"
       ? sections
       : sections.filter((section) => section.id === activeCategory);
-
-  const goToMenu = () => {
-    document.getElementById("menu")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
-
-  return (
+return (
     <main className="luxury-menu" lang="en" dir="ltr">
-      <section className="hero">
-        <div className="hero-image" style={{ backgroundImage: `url(${heroImage})` }} />
-        <div className="hero-overlay" />
-
-        <header className="top-nav">
-          <a className="nav-brand" href="#home"><img src="/maroon-logo.png" alt="MAROON" /></a>
-<nav className={mobileMenuOpen ? "nav-links open" : "nav-links"}>
-            <a href="#home" onClick={() => setMobileMenuOpen(false)}><>HOME<span className="bilingual-ar" dir="rtl">الرئيسية</span></></a>
-            <a href="#menu" onClick={() => setMobileMenuOpen(false)}><>OUR MENU<span className="bilingual-ar" dir="rtl">قائمتنا</span></></a>
-            <a href="#story" onClick={() => setMobileMenuOpen(false)}><>OUR STORY<span className="bilingual-ar" dir="rtl">قصتنا</span></></a>
-          </nav>
-
-          <button
-            className="mobile-menu-button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X /> : <MenuIcon />}
-          </button>
-
-          <button className="nav-cta" onClick={goToMenu}>
-            <>EXPLORE MENU<span className="bilingual-ar" dir="rtl">استكشف القائمة</span></> <ArrowUpRight size={15} />
-          </button>
-        </header>
-
-        <div className="hero-content" id="home">
-          <div className="hero-eyebrow">
-            <span />
-            <>THE ART OF GOOD TASTE<span className="bilingual-ar" dir="rtl">فن المذاق الرفيع</span></>
-            <span />
-          </div>
-
-          <h1>
-  <>Taste the<br /><em>Extraordinary.</em><span className="bilingual-ar" dir="rtl">المذاق<br /><em>الاستثنائي.</em></span></>
-</h1>
-
-          <p className="hero-description">
-  <>Bold flavors. Beautiful moments.<br />Made to be remembered.<span className="bilingual-ar" dir="rtl">نكهات جريئة. لحظات جميلة.<br />تجربة لا تُنسى.</span></>
-</p>
-
-          <button className="hero-button" onClick={goToMenu}>
-            <>DISCOVER OUR MENU<span className="bilingual-ar" dir="rtl">اكتشف قائمتنا</span></> <ArrowUpRight size={17} />
-          </button>
-
-          <div className="hero-bottom">
-            <span><>EST. WITH PASSION<span className="bilingual-ar" dir="rtl">صُنع بشغف</span></></span>
-            <span>RIYADH · SAUDI ARABIA<span className="bilingual-ar" dir="rtl">الرياض · المملكة العربية السعودية</span></span>
-          </div>
-        </div>
-
-        <button className="scroll-indicator" onClick={goToMenu}>
-          <span><>SCROLL TO EXPLORE<span className="bilingual-ar" dir="rtl">مرّر للاستكشاف</span></></span>
-          <ArrowDown size={17} />
-        </button>
-      </section>
-
-      <section className="intro-section" id="story">
-        <div className="intro-label"><>A DIFFERENT KIND OF EXPERIENCE<span className="bilingual-ar" dir="rtl">تجربة مختلفة بكل تفاصيلها</span></></div>
-        <div className="intro-content">
-          <h2 dir="ltr">
-  <>Good food is<br /><em>always a good idea.</em><span className="bilingual-ar" dir="rtl">الطعام اللذيذ<br /><em>فكرة رائعة دائماً.</em></span></>
-</h2>
-          <p dir="ltr">
-            <>We believe every dish tells a story, and every flavor creates a moment worth remembering.<span className="bilingual-ar" dir="rtl">نؤمن أن كل طبق يحمل حكاية، وكل نكهة تصنع لحظة تستحق أن تعيشها.</span></>
-          </p>
-        </div>
-        <div className="intro-stamp">
-          <Star size={19} />
-          <span><>MADE WITH<br />PASSION<span className="bilingual-ar" dir="rtl">صُنع<br />بشغف</span></></span>
-        </div>
-      </section>
-
       <section className="menu-area" id="menu">
         <div className="menu-heading">
-          <div className="section-eyebrow"><>EXPLORE OUR SELECTION<span className="bilingual-ar" dir="rtl">اكتشف قائمتنا</span></></div>
+          <img className="menu-logo" src="/maroon-logo.png" alt="MAROON" />
           <h2><>Our <em>Menu</em><span className="bilingual-ar" dir="rtl">قائمة الطعام</span></></h2>
           <p><>A carefully curated menu for an unforgettable experience.<span className="bilingual-ar" dir="rtl">قائمة مختارة بعناية لتجربة لا تُنسى</span></></p>
         </div>
@@ -237,10 +150,9 @@ function App() {
           </p>
         )}
 
-        {!loading && !menuError && filteredSections.map((section, sectionIndex) => (
+        {!loading && !menuError && filteredSections.map((section) => (
           <section className="food-section" key={section.id}>
             <div className="food-section-heading">
-              <div className="section-number">0{sectionIndex + 1}</div>
               <div className="section-title-group">
                 <span>{section.subtitle}</span>
                 <h3><>{section.title}<span className="bilingual-ar" dir="rtl">{section.arabic}</span></></h3>
