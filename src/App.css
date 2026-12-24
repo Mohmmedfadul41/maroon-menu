@@ -5168,3 +5168,73 @@ a:focus-visible {
   }
 }
 
+
+/* MAROON — PRODUCT MODAL SCROLL FIX */
+@media (min-width: 701px) {
+  .product-modal-content {
+    max-height: 90vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  .product-modal-content .modal-info {
+    min-height: 0;
+  }
+}
+
+
+/* MAROON — RESTORE ORIGINAL COLUMN LAYOUT */
+@media (min-width: 1200px) {
+  .food-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 30px !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .food-grid {
+    grid-template-columns: minmax(0, 440px) !important;
+    justify-content: center !important;
+  }
+}
+
+
+/* MAROON — SLIGHTLY LARGER PRODUCT IMAGES */
+@media (min-width: 1200px) {
+  .food-card-image {
+    height: 235px !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .food-card-image {
+    height: 215px !important;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .food-card-image {
+    height: 205px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .food-card-image {
+    height: 270px !important;
+  }
+}
+
