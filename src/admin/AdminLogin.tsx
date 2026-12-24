@@ -1,7 +1,8 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { LockKeyhole } from "lucide-react";
+import "./Admin.css";
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -15,28 +16,33 @@ export default function AdminLogin() {
     setError("");
     setLoading(true);
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    try {
+      const { error: loginError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-    if (!error) {
+      if (loginError) {
+        setError("بيانات الدخول غير صحيحة أو تعذّر تسجيل الدخول.");
+        return;
+      }
+
       const { data: adminResult, error: adminError } =
         await supabase.rpc("is_admin");
 
-      console.log("Logged-in user ID:", data.user.id);
-      console.log("Is admin:", adminResult);
-      console.log("Admin check error:", adminError?.message ?? null);
+      if (adminError || adminResult !== true) {
+        await supabase.auth.signOut();
+        setError("هذا الحساب لا يملك صلاحية دخول لوحة الإدارة.");
+        return;
+      }
+
+      navigate("/admin", { replace: true });
+    } catch {
+      await supabase.auth.signOut();
+      setError("حدث خطأ أثناء التحقق من صلاحيات الحساب. حاول مرة أخرى.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
-
-    if (error) {
-      setError("بيانات الدخول غير صحيحة أو تعذّر تسجيل الدخول.");
-      return;
-    }
-
-    navigate("/admin");
   }
 
   return (
@@ -53,6 +59,7 @@ export default function AdminLogin() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
+          autoComplete="username"
         />
 
         <label htmlFor="admin-password">كلمة المرور</label>
@@ -62,16 +69,15 @@ export default function AdminLogin() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
+          autoComplete="current-password"
         />
 
         {error && <p role="alert" className="admin-login-error">{error}</p>}
 
         <button type="submit" disabled={loading}>
-          {loading ? "جارٍ تسجيل الدخول..." : "دخول"}
+          {loading ? "جارٍ التحقق..." : "دخول"}
         </button>
       </form>
     </main>
   );
 }
-
-import './Admin.css';

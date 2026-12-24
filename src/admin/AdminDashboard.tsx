@@ -46,6 +46,14 @@ export default function AdminDashboard() {
         return;
       }
 
+      const { data: adminResult, error: adminError } =
+        await supabase.rpc("is_admin");
+
+      if (adminError || adminResult !== true) {
+        await supabase.auth.signOut();
+        navigate("/admin/login", { replace: true });
+        return;
+      }
       const [categories, products, drinks] = await Promise.all([
         supabase.from("categories").select("id", { count: "exact", head: true }),
         supabase.from("products").select("id", { count: "exact", head: true }),
@@ -90,6 +98,15 @@ export default function AdminDashboard() {
     },
   ];
 
+  if (loading) {
+    return (
+      <main className="admin-dashboard" dir="rtl">
+        <div style={{ minHeight: "100vh", display: "grid", placeItems: "center" }}>
+          <p>جارٍ التحقق من صلاحيات الدخول...</p>
+        </div>
+      </main>
+    );
+  }
   return (
     <main className="admin-dashboard" dir="rtl">
       <aside className="admin-sidebar">
