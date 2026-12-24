@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import {
   Plus, Pencil, Trash2, X, Save, Eye, EyeOff,
@@ -420,6 +420,17 @@ export default function ProductsManager() {
             {preview && (
               <div className="product-image-preview">
                 <img src={preview} alt="معاينة صورة المنتج" />
+                <button
+                  type="button"
+                  className="remove-image-button"
+                  onClick={() => {
+                    setSelectedImage(null);
+                    setPreview("");
+                    setForm((current) => ({ ...current, image_url: "" }));
+                  }}
+                >
+                  إزالة الصورة
+                </button>
               </div>
             )}
 

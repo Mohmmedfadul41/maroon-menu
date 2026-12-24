@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import {
   Plus, Pencil, Trash2, X, Save, Eye, EyeOff, Image as ImageIcon
@@ -275,6 +275,17 @@ export default function DrinksManager() {
             {imagePreview && (
               <div className="product-image-preview">
                 <img src={imagePreview} alt="معاينة المشروب" />
+                <button
+                  type="button"
+                  className="remove-image-button"
+                  onClick={() => {
+                    setImageFile(null);
+                    setImagePreview("");
+                    setForm((current) => ({ ...current, image_url: "" }));
+                  }}
+                >
+                  إزالة الصورة
+                </button>
               </div>
             )}
 
