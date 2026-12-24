@@ -5117,3 +5117,13 @@ a:focus-visible {
   --sans: "IBM Plex Sans Arabic", sans-serif;
   font-family: "IBM Plex Sans Arabic", sans-serif;
 }
+/* MAROON - DESKTOP AND LAPTOP CARD SIZE */
+@media (min-width: 1200px) {
+  .food-card-image { height: 250px !important; }
+  .food-card-info { padding: 14px 10px 10px !important; }
+}
+@media (min-width: 701px) and (max-width: 1199px) {
+  .food-card-image { height: 230px !important; }
+  .food-card-info { padding: 12px 9px 9px !important; }
+}
+
