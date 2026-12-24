@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
@@ -172,11 +172,7 @@ return (
   <img src={product.image} alt={product.name} loading="lazy" />
 ) : (
   <div className="food-card-no-image">
-    <span className="no-image-ornament">✦</span>
-    <span className="no-image-brand">MAROON<span>.</span></span>
-    <span className="no-image-caption">SIGNATURE SELECTION</span>
-    <span className="no-image-caption bilingual-ar" dir="rtl">اختيار مارون المميز</span>
-    <span className="no-image-ornament">✦</span>
+    <img className="no-image-logo" src="/maroon-logo.png" alt="MAROON" />
   </div>
 )}
                     {product.tag && (
@@ -298,11 +294,7 @@ return (
   <img src={selectedProduct.image} alt={selectedProduct.name} />
 ) : (
   <div className="modal-no-image">
-    <span className="no-image-ornament">✦</span>
-    <span className="no-image-brand">MAROON<span>.</span></span>
-    <span className="no-image-caption">SIGNATURE SELECTION</span>
-    <span className="no-image-caption bilingual-ar" dir="rtl">اختيار مارون المميز</span>
-    <span className="no-image-ornament">✦</span>
+    <img className="no-image-logo" src="/maroon-logo.png" alt="MAROON" />
   </div>
 )}
             <div className="modal-info">
@@ -360,6 +352,7 @@ return (
 }
 
 export default App;
+
 
 
 

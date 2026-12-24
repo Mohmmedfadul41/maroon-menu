@@ -5383,3 +5383,15 @@ a:focus-visible {
   z-index: 1;
 }
 
+
+/* MAROON — REAL LOGO FOR PRODUCTS WITHOUT IMAGES */
+.no-image-logo {
+  display: block;
+  width: min(175px, 65%);
+  max-height: 90px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(94%) sepia(15%) saturate(500%) hue-rotate(350deg);
+  position: relative;
+  z-index: 1;
+}
