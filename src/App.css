@@ -5127,3 +5127,44 @@ a:focus-visible {
   .food-card-info { padding: 12px 9px 9px !important; }
 }
 
+
+/* MAROON — COMPACT DESKTOP AND LAPTOP GRID */
+@media (min-width: 1200px) {
+  .food-section {
+    max-width: 1600px !important;
+  }
+  .food-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 28px 20px !important;
+  }
+  .food-card-image {
+    height: 210px !important;
+  }
+  .food-card-info {
+    padding: 12px 8px 9px !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .food-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px 15px !important;
+  }
+  .food-card-image {
+    height: 190px !important;
+  }
+  .food-card-info {
+    padding: 11px 8px 8px !important;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 14px !important;
+  }
+  .food-card-image {
+    height: 185px !important;
+  }
+}
+
