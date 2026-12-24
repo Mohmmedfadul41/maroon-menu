@@ -5238,3 +5238,75 @@ a:focus-visible {
   }
 }
 
+
+/* MAROON — LUXURY PRODUCT DETAILS INDICATOR */
+.food-card-arrow {
+  position: absolute;
+  top: auto;
+  right: 18px;
+  bottom: 18px;
+  width: auto;
+  height: auto;
+  min-height: 42px;
+  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(197, 164, 109, .8);
+  border-radius: 3px;
+  background: rgba(245, 239, 230, .96);
+  color: #76232b;
+  opacity: 1;
+  transform: none;
+  z-index: 3;
+  box-shadow: 0 5px 18px rgba(25, 7, 13, .16);
+}
+
+.food-card-arrow-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: "Playfair Display", serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.food-card-arrow-label .bilingual-ar {
+  display: block;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.food-card-arrow svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .food-card-arrow {
+    right: 12px;
+    bottom: 12px;
+    min-height: 36px;
+    padding: 6px 9px;
+    gap: 7px;
+  }
+
+  .food-card-arrow-label {
+    font-size: 8px;
+  }
+
+  .food-card-arrow-label .bilingual-ar {
+    font-size: 9px;
+  }
+
+  .food-card-arrow svg {
+    width: 15px;
+    height: 15px;
+  }
+}

@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
@@ -111,7 +111,7 @@ return (
         <div className="menu-heading">
           <img className="menu-logo" src="/maroon-logo.png" alt="MAROON" />
           <h2><>Our <em>Menu</em><span className="bilingual-ar" dir="rtl">قائمة الطعام</span></></h2>
-          <p><>A carefully curated menu for an unforgettable experience.<span className="bilingual-ar" dir="rtl">قائمة مختارة بعناية لتجربة لا تُنسى</span></></p>
+
         </div>
 
         <div className="category-tabs">
@@ -159,13 +159,7 @@ return (
               </div>
               <div className="section-line" />
             </div>
-
-            <div className="mobile-product-hint" dir="ltr">
-              <span>☝️</span>
-              <span><>Tap a product to view details<span className="bilingual-ar" dir="rtl">اضغط على المنتج لعرض التفاصيل</span></></span>
-            </div>
-
-            <div className="food-grid">
+<div className="food-grid">
               {section.products.map((product: any, index: number) => (
                 <article
                   className="food-card"
@@ -192,7 +186,13 @@ return (
   </span>
 )}
                     <span className="food-card-number">0{index + 1}</span>
-                    <span className="food-card-arrow"><ArrowUpRight size={20} /></span>
+                    <span className="food-card-arrow">
+  <span className="food-card-arrow-label">
+    VIEW DETAILS
+    <span className="bilingual-ar" dir="rtl">عرض التفاصيل</span>
+  </span>
+  <ArrowUpRight size={18} />
+</span>
                   </div>
 
                   <div className="food-card-info">
@@ -245,16 +245,6 @@ return (
           </section>
         )}
       </section>
-
-      <footer className="luxury-footer">
-        <div className="footer-brand">MAROON<span>.</span></div>
-        <p>GOOD FOOD. GOOD MOOD. GOOD MOMENTS.<span className="bilingual-ar" dir="rtl">طعام لذيذ. مزاج رائع. لحظات جميلة.</span></p>
-        <span>Made with passion, served with love.<span className="bilingual-ar" dir="rtl">صُنع بشغف، وقُدّم بحب.</span></span>
-        <div className="footer-bottom">
-          <span>RIYADH · SAUDI ARABIA<span className="bilingual-ar" dir="rtl">الرياض · المملكة العربية السعودية</span></span>
-          <span>© MAROON 2026</span>
-        </div>
-      </footer>
 
       {showScrollTop && (
         <button
@@ -350,6 +340,7 @@ return (
 }
 
 export default App;
+
 
 
 
