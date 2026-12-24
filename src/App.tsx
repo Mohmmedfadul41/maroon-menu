@@ -154,7 +154,7 @@ return (
           <section className="food-section" key={section.id}>
             <div className="food-section-heading">
               <div className="section-title-group">
-                <span>{section.subtitle}</span>
+
                 <h3><>{section.title}<span className="bilingual-ar" dir="rtl">{section.arabic}</span></></h3>
               </div>
               <div className="section-line" />
@@ -340,6 +340,7 @@ return (
 }
 
 export default App;
+
 
 
 
