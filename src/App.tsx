@@ -219,7 +219,7 @@ return (
         {(activeCategory === "all" || activeCategory === "drinks") && (
           <section className="drinks-area">
             <div className="drinks-heading">
-              <span>REFRESH YOUR MOMENT<span className="bilingual-ar" dir="rtl">انتعش بلحظتك</span></span>
+
               <h3>Drinks <em>& More</em><span className="bilingual-ar" dir="rtl">المشروبات</span></h3>
               
             </div>
@@ -340,6 +340,7 @@ return (
 }
 
 export default App;
+
 
 
 
